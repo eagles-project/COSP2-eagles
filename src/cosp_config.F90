@@ -77,13 +77,22 @@ MODULE MOD_COSP_CONFIG
     ! Optical depth bin axis
     integer,parameter :: &
          ntau=7  
+    ! YQIN 04/04/23
+!    real(wp),parameter,dimension(ntau+1) :: &
+!       tau_binBounds = (/0.0, 0.3, 1.3, 3.6, 9.4, 23., 60., 10000./)
     real(wp),parameter,dimension(ntau+1) :: &
-       tau_binBounds = (/0.0, 0.3, 1.3, 3.6, 9.4, 23., 60., 10000./)
+       tau_binBounds = (/0.0, 0.3, 1.3, 3.6, 9.4, 23., 60., 150./)
+
     real(wp),parameter,dimension(ntau) :: &
          tau_binCenters = (/0.15, 0.80, 2.45, 6.5, 16.2, 41.5, 100.0/)
+    ! YQIN 04/04/23
+!    real(wp),parameter,dimension(2,ntau) :: &
+!         tau_binEdges = reshape(source=(/0.0, 0.3,  0.3,  1.3,  1.3,  3.6,      3.6,     &
+!                                         9.4, 9.4, 23.0, 23.0, 60.0, 60.0, 100000.0/),   &
+!                                         shape=(/2,ntau/)) 
     real(wp),parameter,dimension(2,ntau) :: &
          tau_binEdges = reshape(source=(/0.0, 0.3,  0.3,  1.3,  1.3,  3.6,      3.6,     &
-                                         9.4, 9.4, 23.0, 23.0, 60.0, 60.0, 100000.0/),   &
+                                         9.4, 9.4, 23.0, 23.0, 60.0, 60.0, 150.0/),   &
                                          shape=(/2,ntau/)) 
 
     ! Optical depth bin axes (ONLY USED BY MODIS SIMULATOR IN v1.4)
@@ -101,15 +110,26 @@ MODULE MOD_COSP_CONFIG
     ! Cloud-top height pressure bin axis
     integer,parameter :: &
          npres = 7     
+    ! YQIN 04/04/23
+!    real(wp),parameter,dimension(npres+1) :: &
+!         pres_binBounds = (/0., 180., 310., 440., 560., 680., 800., 10000./)
     real(wp),parameter,dimension(npres+1) :: &
-         pres_binBounds = (/0., 180., 310., 440., 560., 680., 800., 10000./)
+         pres_binBounds = (/0., 180., 310., 440., 560., 680., 800., 11000./)
+
     real(wp),parameter,dimension(npres) :: &
          pres_binCenters = (/90000., 74000., 62000., 50000., 37500., 24500., 9000./)   
+    ! YQIN 04/04/23
+!    real(wp),parameter,dimension(2,npres) :: &
+!         pres_binEdges = reshape(source=(/100000.0, 80000.0, 80000.0, 68000.0, 68000.0,    &
+!                                           56000.0, 56000.0, 44000.0, 44000.0, 31000.0,    &
+!                                           31000.0, 18000.0, 18000.0,     0.0/),           &
+!                                           shape=(/2,npres/))
     real(wp),parameter,dimension(2,npres) :: &
-         pres_binEdges = reshape(source=(/100000.0, 80000.0, 80000.0, 68000.0, 68000.0,    &
+         pres_binEdges = reshape(source=(/110000.0, 80000.0, 80000.0, 68000.0, 68000.0,    &
                                            56000.0, 56000.0, 44000.0, 44000.0, 31000.0,    &
                                            31000.0, 18000.0, 18000.0,     0.0/),           &
                                            shape=(/2,npres/))
+    
 
     ! Cloud-top height bin axis #1
     integer,parameter :: &
@@ -131,11 +151,17 @@ MODULE MOD_COSP_CONFIG
     integer :: i,j
     integer,parameter :: &
          nReffLiq = 6, & ! Number of bins for tau/ReffLiq joint-histogram
-         nReffIce = 6    ! Number of bins for tau/ReffICE joint-histogram
+         nReffIce = 7    ! Number of bins for tau/ReffICE joint-histogram # YQIN 09/13/24
+    ! YQIN 04/04/23 change reffLIQ bins following Casey's requirement
+!    real(wp),parameter,dimension(nReffLiq+1) :: &
+!         reffLIQ_binBounds = (/0., 8e-6, 1.0e-5, 1.3e-5, 1.5e-5, 2.0e-5, 3.0e-5/)
     real(wp),parameter,dimension(nReffLiq+1) :: &
-         reffLIQ_binBounds = (/0., 8e-6, 1.0e-5, 1.3e-5, 1.5e-5, 2.0e-5, 3.0e-5/)
+         reffLIQ_binBounds = (/4.0e-6, 8e-6, 1.0e-5, 1.25e-5, 1.5e-5, 2.0e-5, 3.0e-5/)
+! YQIN 09/08/24: Bin edges match Pincus et al. 2023 observational data
+! YQIN 09/13/24: Added one more reffIce bin edge
     real(wp),parameter,dimension(nReffIce+1) :: &
-         reffICE_binBounds = (/0., 1.0e-5, 2.0e-5, 3.0e-5, 4.0e-5, 6.0e-5, 9.0e-5/)
+!         reffICE_binBounds = (/0., 1.0e-5, 2.0e-5, 3.0e-5, 4.0e-5, 6.0e-5, 9.0e-5/)
+         reffICE_binBounds = (/5.0e-6, 1.0e-5, 2.0e-5, 3.0e-5, 4.0e-5, 5.0e-5, 6.0e-5, 9.0e-5/)
     real(wp),parameter,dimension(2,nReffICE) :: &
          reffICE_binEdges = reshape(source=(/reffICE_binBounds(1),((reffICE_binBounds(k),  &
                                     l=1,2),k=2,nReffICE),reffICE_binBounds(nReffICE+1)/),  &
@@ -148,6 +174,32 @@ MODULE MOD_COSP_CONFIG
          reffICE_binCenters = (reffICE_binEdges(1,:)+reffICE_binEdges(2,:))/2._wp
     real(wp),parameter,dimension(nReffLIQ) :: &
          reffLIQ_binCenters = (reffLIQ_binEdges(1,:)+reffLIQ_binEdges(2,:))/2._wp
+
+    ! YQIN 04/04/23
+    ! LWP bins for MODIS joint histogram of liquid water path and liquid
+    ! effective radius
+    integer, parameter :: &
+        nLWP = 7 ! Number of bins for WLP/ReffLiq joint-histogram
+    real(wp),parameter,dimension(nLWP+1) :: &
+        LWP_binBounds = (/0., 0.01, 0.03, 0.06, 0.10, 0.15, 0.25, 20.0/) ! kg/m2
+    real(wp),parameter,dimension(2,nLWP) :: &
+        LWP_binEdges = reshape(source=(/LWP_binBounds(1),((LWP_binBounds(k),  &
+                                    l=1,2),k=2,nLWP),LWP_binBounds(nLWP+1)/),  &
+                                    shape = (/2,nLWP/))
+    real(wp),parameter,dimension(nLWP) :: &
+         LWP_binCenters = (LWP_binEdges(1,:)+LWP_binEdges(2,:))/2._wp
+
+    ! YQIN 04/24/24
+    integer, parameter :: &
+        nIWP = 7
+    real(wp),parameter,dimension(nIWP+1) :: &
+        IWP_binBounds = (/0., 0.02, 0.05, 0.10, 0.20, 0.40, 1.00, 20.0/) ! kg/m2
+    real(wp),parameter,dimension(2,nIWP) :: &
+        IWP_binEdges = reshape(source=(/IWP_binBounds(1),((IWP_binBounds(k),  &
+                                l=1,2),k=2,nIWP),IWP_binBounds(nIWP+1)/),  &
+                                shape = (/2,nIWP/))
+    real(wp),parameter,dimension(nIWP) :: &
+        IWP_binCenters = (IWP_binEdges(1,:)+IWP_binEdges(2,:))/2._wp
 
     ! ####################################################################################  
     ! Constants used by RTTOV.
@@ -269,6 +321,30 @@ MODULE MOD_COSP_CONFIG
     real(wp),parameter,dimension(2,nReffLiq) :: &
          modis_histReffLiqEdges = reffLIQ_binEdges     ! Effective radius bin edges
 
+    ! YQIN 04/04/23
+    ! ####################################################################################
+    ! MODIS simulator LWP/ReffLIQ joint-histogram information
+    ! ####################################################################################
+    integer,parameter :: &
+         numMODISLWPBins = nLWP                ! Number of bins for joint-histogram
+    real(wp),parameter,dimension(nLWP+1) :: &
+         modis_histLWP = LWP_binBounds     ! LWP bin boundaries 
+    real(wp),parameter,dimension(nLWP) :: &
+         modis_histLWPCenters = LWP_binCenters ! LWP bin centers
+    real(wp),parameter,dimension(2,nLWP) :: &
+         modis_histLWPEdges = LWP_binEdges     ! LWP bin edges
+
+
+    ! Ice YQIN 04/24/24
+    integer,parameter :: &
+         numMODISIWPBins = nIWP                        ! Number of bins for joint-histogram
+    real(wp),parameter,dimension(nIWP+1) :: &
+         modis_histIWP = IWP_binBounds                 ! IWP bin boundaries 
+    real(wp),parameter,dimension(nIWP) :: &
+         modis_histIWPCenters = IWP_binCenters         ! IWP bin centers
+    real(wp),parameter,dimension(2,nIWP) :: &
+         modis_histIWPEdges = IWP_binEdges             ! IWP bin edges
+
     ! ####################################################################################
     ! CLOUDSAT reflectivity histogram information 
     ! ####################################################################################
@@ -319,15 +395,18 @@ MODULE MOD_COSP_CONFIG
     ! CLOUDSAT and MODIS joint product information (2018.11.22)
     ! ####################################################################################
     ! @ COSP_DIAG_WARMRAIN:
-    integer, parameter :: CFODD_NCLASS  =    3 ! # of classes for CFODD (classified by MODIS Reff)
-    integer, parameter :: WR_NREGIME    =    3 ! # of warm-rain regimes (non-precip/drizzling/raining)
+    integer, parameter :: CFODD_NCLASS  =    9 ! # of classes for CFODD (classified by MODIS Reff )
+    integer, parameter :: WR_NREGIME    =    11 ! # of warm-rain regimes (1 non-precip/ 2 drizzling/ 3 raining - MODIS, 
+                                                ! 10  - MODIS/CALIPSO, not detected by MODIS/CloudSat
+                                                ! 11  - CALIPSO only
+    integer, parameter :: COT_NCLASS    =    12 ! # of classes for SLWC COT (10-12 are MODIS/CALIPSO-detected)
     integer, parameter :: SGCLD_CLR     =    0 ! sub-grid cloud ID (fracout): clear-sky
     integer, parameter :: SGCLD_ST      =    1 ! sub-grid cloud ID (fracout): stratiform
     integer, parameter :: SGCLD_CUM     =    2 ! sub-grid cloud ID (fracout): cumulus
     real(wp),parameter :: CWP_THRESHOLD = 0.00 ! cloud water path threshold
     real(wp),parameter :: COT_THRESHOLD = 0.30 ! cloud optical thickness threshold
-    real(wp),parameter,dimension(CFODD_NCLASS+1) :: &
-         CFODD_BNDRE = (/5.0e-6, 12.0e-6, 18.0e-6, 35.0e-6/) ! Reff bnds
+    real(wp),parameter,dimension(4) :: &
+         CFODD_BNDRE = (/5.0e-6, 12.0e-6, 18.0e-6, 30.0e-6/) ! Reff bnds
     real(wp),parameter,dimension(2) :: &
          CFODD_BNDZE = (/-15.0, 0.0/)                        ! dBZe bnds (cloud/drizzle/precip)
     real(wp),parameter :: CFODD_DBZE_MIN    =  -30.0 ! Minimum value of CFODD dBZe bin
@@ -336,10 +415,16 @@ MODULE MOD_COSP_CONFIG
     real(wp),parameter :: CFODD_ICOD_MAX    =   60.0 ! Maximum value of CFODD ICOD bin
     real(wp),parameter :: CFODD_DBZE_WIDTH  =    2.0 ! Bin width (dBZe)
     real(wp),parameter :: CFODD_ICOD_WIDTH  =    2.0 ! Bin width (ICOD)
+    integer, parameter :: NOBSTYPE      =    3 ! # of obstype (all/clear/cloudy)
+    real(wp),parameter :: SLWC_COT_MIN = 0.0         ! Minimum value of SLWC COT bin
+    real(wp),parameter :: SLWC_COT_MAX = 100.0       ! Maximum value of SLWC COT bin
+    real(wp),parameter :: SLWC_COT_WIDTH = 2.0       ! Bin width (COT)
     integer,parameter :: &
          CFODD_NDBZE = INT( (CFODD_DBZE_MAX-CFODD_DBZE_MIN)/CFODD_DBZE_WIDTH ) ! Number of CFODD dBZe bins
     integer,parameter :: &
          CFODD_NICOD = INT( (CFODD_ICOD_MAX-CFODD_ICOD_MIN)/CFODD_ICOD_WIDTH ) ! Number of CFODD ICOD bins
+    integer,parameter :: &
+         SLWC_NCOT = INT( (SLWC_COT_MAX-SLWC_COT_MIN)/SLWC_COT_WIDTH         ) ! Number of SLWC COT bins
     real(wp),parameter,dimension(CFODD_NDBZE+1) :: &
          CFODD_HISTDBZE = (/int(CFODD_DBZE_MIN),(/(i, i=int(CFODD_DBZE_MIN+CFODD_DBZE_WIDTH), &
                            int(CFODD_DBZE_MIN+(CFODD_NDBZE-1)*CFODD_DBZE_WIDTH),              &
@@ -360,6 +445,16 @@ MODULE MOD_COSP_CONFIG
                                  shape = (/2,CFODD_NICOD/))
     real(wp),parameter,dimension(CFODD_NICOD) :: &
          CFODD_HISTICODcenters = (CFODD_HISTICODedges(1,:)+CFODD_HISTICODedges(2,:))/2._wp
+    real(wp),parameter,dimension(SLWC_NCOT+1) :: &
+         SLWC_HISTCOT = (/int(SLWC_COT_MIN),(/(i, i=int(SLWC_COT_MIN+SLWC_COT_WIDTH),     &
+                         int(SLWC_COT_MIN+(SLWC_NCOT-1)*SLWC_COT_WIDTH),                  &
+                         int(SLWC_COT_WIDTH))/),int(SLWC_COT_MAX)/)
+    real(wp),parameter,dimension(2,SLWC_NCOT) :: &
+         SLWC_HISTCOTedges = reshape(source=(/SLWC_HISTCOT(1),((SLWC_HISTCOT(k),l=1,2),   &
+                             k=2, SLWC_NCOT),SLWC_HISTCOT(SLWC_NCOT+1)/),                 &
+                             shape = (/2,SLWC_NCOT/))
+    real(wp),parameter,dimension(SLWC_NCOT) :: &
+        SLWC_HISTCOTcenters = (SLWC_HISTCOTedges(1,:)+SLWC_HISTCOTedges(2,:))/2._wp
 
     ! ####################################################################################
     ! Parameters used by the CALIPSO LIDAR simulator
